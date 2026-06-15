@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Go Round Chamaa - Community Savings Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <div class="login-box">
+                    <div class="logo">
+                        <div class="logo-circle"></div>
+                        <h1>Merry Go Round</h1>
+                        <p>Chamaa</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userType">Role</label>
+                            <select id="userType" required>
+                                <option value="">Select your role</option>
+                                <option value="super-admin">Super Admin</option>
+                                <option value="group-admin">Group Admin</option>
+                                <option value="member">Group Member</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    <p class="signup-link">Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Super Admin Dashboard -->
+        <div id="superAdminPage" class="page">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <div class="nav-brand">
+                        <div class="logo-small"></div>
+                        <span>Super Admin</span>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                        <li><a href="#" onclick="showSection('users')">Manage Users</a></li>
+                        <li><a href="#" onclick="showSection('groups')">Manage Groups</a></li>
+                        <li><a href="#" onclick="showSection('transactions')">Transactions</a></li>
+                        <li><a href="#" onclick="showSection('analytics')">Analytics</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Dashboard Section -->
+                <div id="dashboardSection" class="section active">
+                    <h2>Super Admin Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p class="stat-value">12,458</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍👩‍👧‍👦</div>
+                            <div class="stat-info">
+                                <h3>Total Groups</h3>
+                                <p class="stat-value">1,245</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <h3>Active Groups</h3>
+                                <p class="stat-value">1,102</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3>Total Contributions</h3>
+                                <p class="stat-value">KES 4,250,000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <h3>Revenue Overview</h3>
+                            <div class="revenue-chart">
+                                <div class="revenue-bar">
+                                    <span>Platform Fees</span>
+                                    <div class="bar" style="width: 60%; background: #667eea;"></div>
+                                    <span>KES 500,000</span>
+                                </div>
+                                <div class="revenue-bar">
+                                    <span>Marketplace</span>
+                                    <div class="bar" style="width: 40%; background: #51cf66;"></div>
+                                    <span>KES 350,000</span>
+                                </div>
+                                <div class="revenue-bar">
+                                    <span>Ads Revenue</span>
+                                    <div class="bar" style="width: 30%; background: #ffd93d;"></div>
+                                    <span>KES 250,000</span>
+                                </div>
+                                <div class="revenue-bar">
+                                    <span>Loan Interest</span>
+                                    <div class="bar" style="width: 25%; background: #ff6b6b;"></div>
+                                    <span>KES 200,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Permissions</h3>
+                            <ul class="permissions-list">
+                                <li>✓ Manage all users</li>
+                                <li>✓ Manage all groups</li>
+                                <li>✓ View all transactions</li>
+                                <li>✓ Configure withdrawal tax</li>
+                                <li>✓ Manage advertisements</li>
+                                <li>✓ Manage marketplace</li>
+                                <li>✓ View platform analytics</li>
+                                <li>✓ Approve KYC & handle disputes</li>
+                                <li>✓ Configure penalties & loan settings</li>
+                                <li>✓ Audit logs & system settings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Management Section -->
+                <div id="usersSection" class="section">
+                    <h2>Manage Users</h2>
+                    <div class="action-bar">
+                        <input type="text" placeholder="Search users..." class="search-input">
+                        <button class="btn btn-primary">Add User</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Group</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#U001</td>
+                                <td>John Kamau</td>
+                                <td>john@example.com</td>
+                                <td>+254 712 345678</td>
+                                <td>Westlands Traders</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#U002</td>
+                                <td>Mary Kipchoge</td>
+                                <td>mary@example.com</td>
+                                <td>+254 722 987654</td>
+                                <td>Karen Savers</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#U003</td>
+                                <td>Peter Ochieng</td>
+                                <td>peter@example.com</td>
+                                <td>+254 733 456789</td>
+                                <td>CBD Professionals</td>
+                                <td><span class="badge badge-inactive">Inactive</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Groups Management Section -->
+                <div id="groupsSection" class="section">
+                    <h2>Manage Groups</h2>
+                    <div class="action-bar">
+                        <input type="text" placeholder="Search groups..." class="search-input">
+                        <button class="btn btn-primary">Create Group</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Group ID</th>
+                                <th>Group Name</th>
+                                <th>Members</th>
+                                <th>Total Contributions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#G001</td>
+                                <td>Westlands Traders</td>
+                                <td>45</td>
+                                <td>KES 2,500,000</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#G002</td>
+                                <td>Karen Savers</td>
+                                <td>32</td>
+                                <td>KES 1,800,000</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#G003</td>
+                                <td>CBD Professionals</td>
+                                <td>28</td>
+                                <td>KES 1,200,000</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Transactions Section -->
+                <div id="transactionsSection" class="section">
+                    <h2>All Transactions</h2>
+                    <div class="action-bar">
+                        <input type="text" placeholder="Search transactions..." class="search-input">
+                        <button class="btn btn-primary">Export</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>From/To</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#T001</td>
+                                <td><span class="badge badge-info">Contribution</span></td>
+                                <td>KES 5,000</td>
+                                <td>John Kamau</td>
+                                <td>2024-06-14</td>
+                                <td><span class="badge badge-success">Success</span></td>
+                            </tr>
+                            <tr>
+                                <td>#T002</td>
+                                <td><span class="badge badge-warning">Withdrawal</span></td>
+                                <td>KES 10,000</td>
+                                <td>Mary Kipchoge</td>
+                                <td>2024-06-14</td>
+                                <td><span class="badge badge-success">Success</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="analyticsSection" class="section">
+                    <h2>Platform Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="card">
+                            <h3>Monthly Contributions Trend</h3>
+                            <div class="mini-chart">
+                                <div style="height: 40%; background: #667eea; margin-bottom: 5px;"></div>
+                                <div style="height: 60%; background: #667eea; margin-bottom: 5px;"></div>
+                                <div style="height: 50%; background: #667eea; margin-bottom: 5px;"></div>
+                                <div style="height: 75%; background: #667eea; margin-bottom: 5px;"></div>
+                                <div style="height: 65%; background: #667eea;"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Group Distribution</h3>
+                            <ul>
+                                <li>Active: 1,102 (88.5%)</li>
+                                <li>Inactive: 143 (11.5%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Group Admin Dashboard -->
+        <div id="groupAdminPage" class="page">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <div class="nav-brand">
+                        <div class="logo-small"></div>
+                        <span>Group Admin</span>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#" onclick="showGroupSection('dashboard')">Dashboard</a></li>
+                        <li><a href="#" onclick="showGroupSection('members')">Members</a></li>
+                        <li><a href="#" onclick="showGroupSection('contributions')">Contributions</a></li>
+                        <li><a href="#" onclick="showGroupSection('withdrawals')">Withdrawals</a></li>
+                        <li><a href="#" onclick="showGroupSection('reports')">Reports</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Group Dashboard Section -->
+                <div id="groupDashboardSection" class="section active">
+                    <h2>Group Admin Dashboard - Westlands Traders</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>Members</h3>
+                                <p class="stat-value">45</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3>Total Contributions</h3>
+                                <p class="stat-value">KES 2,500,000</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏦</div>
+                            <div class="stat-info">
+                                <h3>Reserve Fund</h3>
+                                <p class="stat-value">KES 500,000</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <h3>Avg. Contribution</h3>
+                                <p class="stat-value">KES 55,555</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <h3>Permissions</h3>
+                            <ul class="permissions-list">
+                                <li>✓ Create & manage own group</li>
+                                <li>✓ Approve/remove members</li>
+                                <li>✓ Post announcements</li>
+                                <li>✓ View group reports</li>
+                                <li>✓ View payment status</li>
+                                <li>✓ Download payout schedules</li>
+                                <li>✓ Manage group documents</li>
+                                <li>✓ Initiate dispute requests</li>
+                                <li>✓ Configure group penalties</li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <h3>What You Cannot Do</h3>
+                            <ul class="restrictions-list">
+                                <li>✗ Access other groups</li>
+                                <li>✗ Change platform fees</li>
+                                <li>✗ View platform revenue</li>
+                                <li>✗ Manage platform users</li>
+                                <li>✗ Access super admin tools</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Members Section -->
+                <div id="membersSection" class="section">
+                    <h2>Group Members</h2>
+                    <div class="action-bar">
+                        <input type="text" placeholder="Search members..." class="search-input">
+                        <button class="btn btn-primary">Invite Member</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Contributions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#M001</td>
+                                <td>John Kamau</td>
+                                <td>+254 712 345678</td>
+                                <td>KES 50,000</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#M002</td>
+                                <td>Jane Wanjiru</td>
+                                <td>+254 722 123456</td>
+                                <td>KES 45,000</td>
+                                <td><span class="badge badge-active">Active</span></td>
+                                <td><button class="btn btn-sm btn-info">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Contributions Section -->
+                <div id="contributionsSection" class="section">
+                    <h2>Contribution Tracking</h2>
+                    <div class="contribution-summary">
+                        <div class="summary-item">
+                            <span>Expected This Cycle:</span>
+                            <strong>KES 225,000</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Received:</span>
+                            <strong>KES 215,000</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Pending:</span>
+                            <strong>KES 10,000</strong>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Expected</th>
+                                <th>Contributed</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Kamau</td>
+                                <td>KES 5,000</td>
+                                <td>KES 5,000</td>
+                                <td><span class="badge badge-success">Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>Jane Wanjiru</td>
+                                <td>KES 5,000</td>
+                                <td>KES 5,000</td>
+                                <td><span class="badge badge-success">Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>Peter Ochieng</td>
+                                <td>KES 5,000</td>
+                                <td>-</td>
+                                <td><span class="badge badge-danger">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Withdrawals Section -->
+                <div id="withdrawalsSection" class="section">
+                    <h2>Withdrawal Requests</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Member</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#W001</td>
+                                <td>John Kamau</td>
+                                <td>KES 10,000</td>
+                                <td>Instant Wallet</td>
+                                <td>2024-06-14</td>
+                                <td><span class="badge badge-success">Approved</span></td>
+                                <td><button class="btn btn-sm btn-info">Details</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reportsSection" class="section">
+                    <h2>Group Reports</h2>
+                    <div class="report-list">
+                        <div class="report-item">
+                            <h4>Monthly Contribution Report</h4>
+                            <p>Generated: 2024-06-14</p>
+                            <button class="btn btn-sm btn-primary">Download PDF</button>
+                        </div>
+                        <div class="report-item">
+                            <h4>Member Activity Report</h4>
+                            <p>Generated: 2024-06-14</p>
+                            <button class="btn btn-sm btn-primary">Download PDF</button>
+                        </div>
+                        <div class="report-item">
+                            <h4>Financial Summary</h4>
+                            <p>Generated: 2024-06-14</p>
+                            <button class="btn btn-sm btn-primary">Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Dashboard -->
+        <div id="memberPage" class="page">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <div class="nav-brand">
+                        <div class="logo-small"></div>
+                        <span>Member</span>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#" onclick="showMemberSection('dashboard')">Dashboard</a></li>
+                        <li><a href="#" onclick="showMemberSection('wallet')">Wallet</a></li>
+                        <li><a href="#" onclick="showMemberSection('transactions')">Transactions</a></li>
+                        <li><a href="#" onclick="showMemberSection('group')">My Group</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Member Dashboard Section -->
+                <div id="memberDashboardSection" class="section active">
+                    <h2>Welcome, John Kamau!</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3>Wallet Balance</h3>
+                                <p class="stat-value">KES 100,000</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📤</div>
+                            <div class="stat-info">
+                                <h3>Total Contributed</h3>
+                                <p class="stat-value">KES 50,000</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📥</div>
+                            <div class="stat-info">
+                                <h3>Total Withdrawn</h3>
+                                <p class="stat-value">KES 30,000</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍👩‍👧‍👦</div>
+                            <div class="stat-info">
+                                <h3>Group Members</h3>
+                                <p class="stat-value">45</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="showMemberSection('wallet')">
+                            <div class="action-icon">💸</div>
+                            <span>Make Contribution</span>
+                        </button>
+                        <button class="action-btn" onclick="showMemberSection('wallet')">
+                            <div class="action-icon">🏧</div>
+                            <span>Withdraw Funds</span>
+                        </button>
+                        <button class="action-btn" onclick="showMemberSection('group')">
+                            <div class="action-icon">📊</div>
+                            <span>View Group</span>
+                        </button>
+                        <button class="action-btn" onclick="showMemberSection('transactions')">
+                            <div class="action-icon">📋</div>
+                            <span>Transactions</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wallet Section -->
+                <div id="walletSection" class="section">
+                    <h2>My Wallet</h2>
+                    <div class="wallet-card">
+                        <div class="wallet-balance">
+                            <span>Available Balance</span>
+                            <h1>KES 100,000</h1>
+                        </div>
+                        <div class="wallet-actions">
+                            <button class="btn btn-primary" onclick="showWithdrawalModal('instant')">Withdraw (Instant)</button>
+                            <button class="btn btn-success" onclick="showContributionModal()">Make Contribution</button>
+                            <button class="btn btn-info" onclick="showWithdrawalModal('chamaa')">Chamaa Fund Withdrawal</button>
+                        </div>
+                    </div>
+
+                    <div class="withdrawal-info">
+                        <h3>Withdrawal Options</h3>
+                        <div class="option-card">
+                            <h4>Instant Wallet Withdrawal</h4>
+                            <p><strong>Processing Time:</strong> Instant</p>
+                            <p><strong>Withdrawal Tax:</strong> 1%</p>
+                            <p><strong>Max Withdrawal:</strong> KES 500,000</p>
+                            <p><strong>Example:</strong> Withdraw KES 100,000 → Tax KES 1,000 → You Receive KES 99,000</p>
+                        </div>
+                        <div class="option-card">
+                            <h4>Chamaa Fund Withdrawal</h4>
+                            <p><strong>Processing Time:</strong> Up to 24 hours</p>
+                            <p><strong>Penalty:</strong> 10%</p>
+                            <p><strong>Example:</strong> Withdraw KES 50,000 → Penalty KES 5,000 → You Receive KES 45,000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Section -->
+                <div id="memberTransactionsSection" class="section">
+                    <h2>My Transactions</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024-06-14</td>
+                                <td><span class="badge badge-info">Contribution</span></td>
+                                <td>+ KES 5,000</td>
+                                <td>KES 100,000</td>
+                                <td><span class="badge badge-success">Success</span></td>
+                            </tr>
+                            <tr>
+                                <td>2024-06-10</td>
+                                <td><span class="badge badge-warning">Withdrawal</span></td>
+                                <td>- KES 10,000</td>
+                                <td>KES 95,000</td>
+                                <td><span class="badge badge-success">Success</span></td>
+                            </tr>
+                            <tr>
+                                <td>2024-06-05</td>
+                                <td><span class="badge badge-success">Loan Disbursement</span></td>
+                                <td>+ KES 50,000</td>
+                                <td>KES 105,000</td>
+                                <td><span class="badge badge-success">Success</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Group Section -->
+                <div id="groupSection" class="section">
+                    <h2>My Group - Westlands Traders</h2>
+                    <div class="group-info">
+                        <div class="info-card">
+                            <h4>Group Details</h4>
+                            <p><strong>Members:</strong> 45</p>
+                            <p><strong>Group Admin:</strong> Jane Kipchoge</p>
+                            <p><strong>Total Contributions:</strong> KES 2,500,000</p>
+                            <p><strong>Average Contribution:</strong> KES 55,555</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>My Status</h4>
+                            <p><strong>Contributions This Cycle:</strong> KES 5,000</p>
+                            <p><strong>Missed Contributions:</strong> 0</p>
+                            <p><strong>Total Fines:</strong> KES 0</p>
+                            <p><strong>Status:</strong> <span class="badge badge-active">Good Standing</span></p>
+                        </div>
+                    </div>
+
+                    <div class="penalty-info">
+                        <h3>Missed Contribution Rules</h3>
+                        <div class="rule-item">
+                            <span class="rule-number">1</span>
+                            <div>
+                                <h4>First Miss</h4>
+                                <p>Fine is charged and split between App (5%) and Members (5%)</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-number">2</span>
+                            <div>
+                                <h4>Second Miss</h4>
+                                <p>Higher fine is charged and split between App (5%) and Members (5%)</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-number">3</span>
+                            <div>
+                                <h4>Third Miss</h4>
+                                <p>Reserve fund is used to cover missing payment and member is removed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="withdrawalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Withdrawal Request</h2>
+                <button class="close-btn" onclick="closeModal('withdrawalModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="withdrawalForm">
+                    <div class="form-group">
+                        <label for="withdrawAmount">Amount (KES)</label>
+                        <input type="number" id="withdrawAmount" placeholder="Enter amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number</label>
+                        <input type="text" id="accountNumber" placeholder="Enter account number" required>
+                    </div>
+                    <div class="fee-info" id="feeInfo"></div>
+                    <button type="submit" class="btn btn-primary btn-full">Request Withdrawal</button>
+                    <button type="button" class="btn btn-secondary btn-full" onclick="closeModal('withdrawalModal')">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="contributionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Make a Contribution</h2>
+                <button class="close-btn" onclick="closeModal('contributionModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="contributionForm">
+                    <div class="form-group">
+                        <label for="contributionAmount">Amount (KES)</label>
+                        <input type="number" id="contributionAmount" placeholder="Enter amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="mpesa">M-Pesa</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="wallet">Wallet Balance</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Contribute</button>
+                    <button type="button" class="btn btn-secondary btn-full" onclick="closeModal('contributionModal')">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
